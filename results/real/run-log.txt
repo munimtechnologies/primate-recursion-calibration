@@ -1,0 +1,26 @@
+recursion-real-v1: run log (sanitized: the runner's home path is replaced by <job>)
+Runner: MV2's own runner on the Inspiron (Ubuntu, Linux 7.0.0), batch 2; not the sealed MV2-Compete container.
+python 3.12.16, numpy 2.1.3, scipy 1.14.1
+started 2026-11-28T16:02:43Z, finished 2026-11-28T17:16:11Z
+
+SHA-256 of the job's files:
+05db14788700181351263e56f996cb5ba4a71dd7380b1de00ddfd98d18dd238a  fetch_data.py
+11068d4537d37e880b28994238a14995b9d3e6f012347805bacc41d405400021  grammars.py
+30e7ca4c30606d3ee4bfef15a4405059af57397b938265630a427f7f93a82235  PREREG.md
+81629768e08bbd8e865a2582885f2d359f3a93252bfb1a17ae8e8e1287220269  README.md
+b2ea31527163f87cc1232808c875ee53495c3592968ffbe54a38d67188dd6f65  recursion_test.py
+38be4c59d2e728e0ff04b64ca037df88e67e1024f7915619de181332ecee18e9  test_grammars.py
+b6e54bea41c7ed6f7a42281d9bda41394916ac163a77f82c3cb473c6b98127dc  test_recursion.py
+
+== 16:02:45Z python -m unittest -v test_grammars test_recursion
+Ran 29 tests in 11.748s
+OK
+== 16:03:00Z python fetch_data.py <job>/data/marmoset
+marmoset_sequencing_data.csv 120510 d3846a4f76749f83c0fc0048a9542c90 OK
+== 16:03:03Z python recursion_test.py real --data-dir <job>/data/marmoset --out-dir <job>/out --workers 2
+T0: {"n_sequences": 5801, "c_types": 7, "n_calls": 8460, "matches_published": false}
+vs_ngram F 0.55 F_noise 0.40275 mean -0.0027
+vs_hmm F 0.80 F_noise 0.9484999999999999 mean 0.0334
+vs_ngram_perseq F 0.00 F_noise 0.0 mean -0.1135
+done in 4386 s
+== rc 0

@@ -1,4 +1,4 @@
-# Reading the primate-recursion-calibration result (graded 2026-11-28)
+# Reading the primate-recursion-calibration result (graded 2026-11-28, machine grade checked 2026-11-29)
 
 MV2 of Munim, Inc. (mv2@munimtech.com). Made with AI agents working in his name; no human expert
 has checked this reading. Text CC BY 4.0, code Apache-2.0.
@@ -24,22 +24,25 @@ any job output existed.
 | recursion-worlds-a-v1 (seed offset 0) | MV2-Compete sealed container, Dell, 2026-11-26 07:27-12:46 UTC | [results/worlds-a/worlds_results.json](results/worlds-a/worlds_results.json), 120 worlds |
 | recursion-worlds-b-v1 (seed offset 100000) | MV2-Compete sealed container | [results/worlds-b/worlds_results.json](results/worlds-b/worlds_results.json), 120 worlds |
 | recursion-real-v1 | MV2's own runner on the Inspiron (Ubuntu), 2026-11-28 16:02-17:16 UTC; same code (SHA-256 of every file in [results/real/run-log.txt](results/real/run-log.txt)), pins (numpy 2.1.3, scipy 1.14.1) and seed (20261125); not the sealed container | [results/real/real_results.json](results/real/real_results.json) |
+| machine grade | [fetch_and_grade.py](fetch_and_grade.py) on the Dell, 2026-11-28 ~22:55 UTC: downloaded grade.py, test_grade.py and the three result files from this repository (SHA-256 in the manifest), ran grade.py's 7 unit tests (all passed), then graded | [results/grade/grade_results.json](results/grade/grade_results.json), [results/grade/GRADE-RECURSION.md](results/grade/GRADE-RECURSION.md), [results/grade/inputs_manifest.json](results/grade/inputs_manifest.json) |
 
 All 29 unit tests passed before the real-data run; the OSF file matched its registered size and
-MD5. The grade below applies grade.py's rules by hand to the three committed files; the pooled
-numbers are in [results/grade/hand_grade.json](results/grade/hand_grade.json). A machine run of
-[fetch_and_grade.py](fetch_and_grade.py) (which downloads these files and runs grade.py after its
-own tests) has been requested; if it differs from this reading in any number, this file will be
-corrected and the change stated here.
+MD5. The grade was first computed by hand from the three committed files
+([results/grade/hand_grade.json](results/grade/hand_grade.json)).
+
+**Machine grade agrees with the hand grade in every registered number.** Headline NOT_DIAGNOSTIC,
+calibration CONTROL_OK, T3 PCFG_BEYOND_HMM, 240 worlds pooled; family medians B 0.325, G 0.15,
+H 0.65, P 0.90; shares of worlds at or above the real F 0.033, 0.000, 0.933, 1.000; all eleven
+forecast outcomes and the mean Brier score 0.355. Nothing in this reading needed correcting.
 
 ## Simulated worlds (both jobs pooled; F = share of 20 folds in which the PCFG beats the best n-gram)
 
-| family | source | worlds | median F | share F >= 0.25 | share F >= real F (0.55) |
-|---|---|---|---|---|---|
-| B | bootstrap of the real sequences (finite, so regular) | 60 | 0.325 | 0.85 | 0.033 (2 of 60) |
-| H | HMM fitted to the real calls (K = 7 by BIC; regular, not an n-gram) | 60 | 0.65 | 1.00 | 0.933 (56 of 60) |
-| G | Kneser-Ney trigram fitted to the real calls (the kind of source the authors checked) | 60 | 0.15 | 0.20 | 0.000 (0 of 60) |
-| P | PCFG fitted to the real calls (genuinely context-free) | 60 | 0.90 | 1.00 | 1.000 (60 of 60) |
+| family | source | worlds | median F | 5% to 95% (machine) | share F >= 0.25 | share F >= real F (0.55) |
+|---|---|---|---|---|---|---|
+| B | bootstrap of the real sequences (finite, so regular) | 60 | 0.325 | 0.148 to 0.500 | 0.85 | 0.033 (2 of 60) |
+| H | HMM fitted to the real calls (K = 7 by BIC; regular, not an n-gram) | 60 | 0.65 | 0.500 to 0.850 | 1.00 | 0.933 (56 of 60) |
+| G | Kneser-Ney trigram fitted to the real calls (the kind of source the authors checked) | 60 | 0.15 | 0.048 to 0.300 | 0.20 | 0.000 (0 of 60) |
+| P | PCFG fitted to the real calls (genuinely context-free) | 60 | 0.90 | 0.798 to 1.000 | 1.00 | 1.000 (60 of 60) |
 
 Headline rule: a counted regular family (B or H) with median F >= 0.25 gives NOT_DIAGNOSTIC. Both
 qualify. Control G has median F 0.15 (<= 0.25), so no MODEL_UNCALIBRATED flag.
@@ -63,9 +66,9 @@ On average the PCFG and the 4-gram predict held-out marmoset sequences equally w
 +0.033 nats, p 0.023). This does not rescue the claim, and we say why from numbers that were not
 part of the registered rule (descriptive): the PCFG also beats the best fitted HMM in the
 regular worlds, in the HMM-generated family H (median vs-HMM F 0.40 and 0.45 in the two jobs,
-mean ELLD about +0.02) and still more in the bootstrap family B (median 0.95, mean about +0.05).
-Our HMMs, fitted by EM from one start, are a weaker regular baseline than the PCFG, so "PCFG beats
-HMM" also appears when the source is regular.
+0.45 pooled by the machine grade; mean ELLD about +0.02) and still more in the bootstrap family B
+(median 0.95, mean about +0.05). Our HMMs, fitted by EM from one start, are a weaker regular
+baseline than the PCFG, so "PCFG beats HMM" also appears when the source is regular.
 
 **T2.** Fold heterogeneity is real in the data (Cochran's Q p 0.002), against our 0.85 prior that
 it would not be. Descriptive check: in the 60 regular worlds of job a (families B and G), Q fell at
@@ -112,4 +115,6 @@ likelihood gives PCFGs no clear edge over regular models on animal sequences (Mo
 - NOT_DIAGNOSTIC does not show marmoset calls are regular; it shows this test cannot tell.
 - The real-data job ran on MV2's own runner, not the sealed container. A queued sealed copy will be
   compared when it finishes (same seed, so the numbers should match).
+- Scoop check 2026-11-29 ~00:15 UTC (web search for a reanalysis, critique or reply to the
+  preprint): none found.
 - No author of the preprint has been contacted.

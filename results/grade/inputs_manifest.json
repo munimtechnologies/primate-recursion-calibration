@@ -1,0 +1,33 @@
+{
+ "repo": "munimtechnologies/primate-recursion-calibration",
+ "ref": "main",
+ "files": {
+  "grade.py": {
+   "url": "https://raw.githubusercontent.com/munimtechnologies/primate-recursion-calibration/main/grade.py",
+   "sha256": "09043d5d7a5466ae569783edd5102f68ad3b65ccabab405d0ccb15dd02cf5ea9",
+   "bytes": 9469
+  },
+  "test_grade.py": {
+   "url": "https://raw.githubusercontent.com/munimtechnologies/primate-recursion-calibration/main/test_grade.py",
+   "sha256": "a9ca2992cb9e0ec8510e4bc63a84212c2582a451a0838cce8769fd5d74620439",
+   "bytes": 5173
+  },
+  "real_results.json": {
+   "url": "https://raw.githubusercontent.com/munimtechnologies/primate-recursion-calibration/main/results/real/real_results.json",
+   "sha256": "a330c35bb98e86f70c2566477483c2333403fe044c9bea4c25b4a15836d73292",
+   "bytes": 10148
+  },
+  "worlds_a.json": {
+   "url": "https://raw.githubusercontent.com/munimtechnologies/primate-recursion-calibration/main/results/worlds-a/worlds_results.json",
+   "sha256": "bd78f8437306ae6fa955c1d2f91cf3b9144ec2b663376d754dadfe779eb26eb3",
+   "bytes": 129137
+  },
+  "worlds_b.json": {
+   "url": "https://raw.githubusercontent.com/munimtechnologies/primate-recursion-calibration/main/results/worlds-b/worlds_results.json",
+   "sha256": "4f38ff07712b2b41512dc5b6bffd8da326c0406fc3480afd719aaaf57692557d",
+   "bytes": 129451
+  }
+ },
+ "tests_run": 7,
+ "tests_ok": true
+}

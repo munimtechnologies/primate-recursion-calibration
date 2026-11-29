@@ -1,0 +1,223 @@
+{
+ "headline": "NOT_DIAGNOSTIC",
+ "calibration": "CONTROL_OK",
+ "T3": "PCFG_BEYOND_HMM",
+ "n_worlds_pooled": 240,
+ "families_vs_ngram_F": {
+  "B": {
+   "n_worlds": 60,
+   "median": 0.32499999999999996,
+   "q05": 0.14750000000000002,
+   "q95": 0.5,
+   "share_ge_0.25": 0.85
+  },
+  "G": {
+   "n_worlds": 60,
+   "median": 0.15,
+   "q05": 0.047500000000000014,
+   "q95": 0.3,
+   "share_ge_0.25": 0.2
+  },
+  "H": {
+   "n_worlds": 60,
+   "median": 0.65,
+   "q05": 0.5,
+   "q95": 0.85,
+   "share_ge_0.25": 1.0
+  },
+  "P": {
+   "n_worlds": 60,
+   "median": 0.9,
+   "q05": 0.7975000000000001,
+   "q95": 1.0,
+   "share_ge_0.25": 1.0
+  }
+ },
+ "families_vs_ngram_perseq_F": {
+  "B": {
+   "n_worlds": 60,
+   "median": 0.0,
+   "q05": 0.0,
+   "q95": 0.0,
+   "share_ge_0.25": 0.0
+  },
+  "G": {
+   "n_worlds": 60,
+   "median": 0.0,
+   "q05": 0.0,
+   "q95": 0.0,
+   "share_ge_0.25": 0.0
+  },
+  "H": {
+   "n_worlds": 60,
+   "median": 0.0,
+   "q05": 0.0,
+   "q95": 0.0,
+   "share_ge_0.25": 0.0
+  },
+  "P": {
+   "n_worlds": 60,
+   "median": 0.0,
+   "q05": 0.0,
+   "q95": 0.0,
+   "share_ge_0.25": 0.0
+  }
+ },
+ "families_vs_hmm_F": {
+  "B": {
+   "n_worlds": 60,
+   "median": 0.95,
+   "q05": 0.85,
+   "q95": 1.0,
+   "share_ge_0.25": 1.0
+  },
+  "G": {
+   "n_worlds": 60,
+   "median": 0.7,
+   "q05": 0.5475000000000001,
+   "q95": 0.85,
+   "share_ge_0.25": 1.0
+  },
+  "H": {
+   "n_worlds": 60,
+   "median": 0.45,
+   "q05": 0.2475,
+   "q95": 0.65,
+   "share_ge_0.25": 0.95
+  },
+  "P": {
+   "n_worlds": 60,
+   "median": 0.7,
+   "q05": 0.5,
+   "q95": 0.8524999999999998,
+   "share_ge_0.25": 1.0
+  }
+ },
+ "share_of_worlds_with_F_ge_real": {
+  "B": 0.03333333333333333,
+  "G": 0.0,
+  "H": 0.9333333333333333,
+  "P": 1.0
+ },
+ "real": {
+  "n_sequences": 5801,
+  "c_types": 7,
+  "best_ngram": "ng4",
+  "best_hmm": "hmm8",
+  "best_pcfg": "pcfg12_0.01",
+  "vs_ngram": {
+   "F": 0.55,
+   "F_noise": 0.40275,
+   "mean_elld": -0.0026720765584532296,
+   "p_t_folds": 0.5936029884922911,
+   "Q": 41.668161846446054,
+   "p_Q": 0.0020204831553414827
+  },
+  "vs_hmm": {
+   "F": 0.8,
+   "F_noise": 0.9484999999999999,
+   "mean_elld": 0.0334152724621458,
+   "p_t_folds": 0.022682119865063518,
+   "Q": 101.07227331143329,
+   "p_Q": 1.2529067789774535e-12
+  },
+  "hmm_vs_ngram": {
+   "F": 0.1,
+   "F_noise": 0.03900000000000001,
+   "mean_elld": -0.03608734902059902,
+   "p_t_folds": 0.006778817824604328,
+   "Q": 55.389004922423595,
+   "p_Q": 2.344398616745897e-05
+  },
+  "vs_ngram_perseq": {
+   "F": 0.0,
+   "F_noise": 0.0,
+   "mean_elld": -0.11352532346094851,
+   "p_t_folds": 6.849885354610623e-15,
+   "Q": 17.005255034260504,
+   "p_Q": 0.5899737934464784
+  }
+ },
+ "predictions": [
+  {
+   "id": "P1",
+   "prediction": "T0 coding gives n = 5800 and c = 6",
+   "p": 0.8,
+   "outcome": false,
+   "brier": 0.6400000000000001
+  },
+  {
+   "id": "P2",
+   "prediction": "real F (vs n-gram, A) in [0.25, 0.75]",
+   "p": 0.45,
+   "outcome": true,
+   "brier": 0.30250000000000005
+  },
+  {
+   "id": "P3",
+   "prediction": "control G: median F <= 0.15",
+   "p": 0.65,
+   "outcome": true,
+   "brier": 0.12249999999999998
+  },
+  {
+   "id": "P4",
+   "prediction": "HMM family H: median F >= 0.25",
+   "p": 0.5,
+   "outcome": true,
+   "brier": 0.25
+  },
+  {
+   "id": "P5",
+   "prediction": "bootstrap family B: median F >= 0.25",
+   "p": 0.45,
+   "outcome": true,
+   "brier": 0.30250000000000005
+  },
+  {
+   "id": "P6",
+   "prediction": "headline NOT_DIAGNOSTIC",
+   "p": 0.55,
+   "outcome": true,
+   "brier": 0.20249999999999996
+  },
+  {
+   "id": "P7",
+   "prediction": "T3: HMM_MATCHES_OR_BEATS on real data",
+   "p": 0.6,
+   "outcome": false,
+   "brier": 0.36
+  },
+  {
+   "id": "P8",
+   "prediction": "T2: Cochran's Q p > 0.05",
+   "p": 0.85,
+   "outcome": false,
+   "brier": 0.7224999999999999
+  },
+  {
+   "id": "P9",
+   "prediction": "power family P: median F >= 0.5",
+   "p": 0.55,
+   "outcome": true,
+   "brier": 0.20249999999999996
+  },
+  {
+   "id": "P10",
+   "prediction": "real F under selection B >= real F under selection A",
+   "p": 0.8,
+   "outcome": false,
+   "brier": 0.6400000000000001
+  },
+  {
+   "id": "P11",
+   "prediction": "real |mean ELLD| vs n-gram < 0.05 nats per sequence",
+   "p": 0.6,
+   "outcome": true,
+   "brier": 0.16000000000000003
+  }
+ ],
+ "brier_mean": 0.35500000000000004,
+ "n_graded": 11,
+ "min_worlds": 8
+}

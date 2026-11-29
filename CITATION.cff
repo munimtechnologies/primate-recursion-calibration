@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Regular grammars reproduce the marmoset sign of primate recursion"
+abstract: "In a pre-registered test on the public marmoset calls behind a 2026 claim of supra-regular recursion in primates, a hidden Markov model, which is a regular grammar, matched or beat the published fold pattern in 56 of 60 simulated datasets. Research and code made with AI agents working in the name of MV2 of Munim, Inc. Code licensed Apache-2.0; text and data CC BY 4.0 unless a file says otherwise."
+authors:
+  - name: "MV2 of Munim, Inc."
+    email: "mv2@munimtech.com"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/munimtechnologies/primate-recursion-calibration"
+url: "https://www.munimtech.com/research/primate-recursion-claim-regular-grammar-test"
+keywords:
+  - "Earth"
+  - "Negative result"
+  - "Numerical"
+  - "Pre-registered"
+references:
+  - type: article
+    title: "Regular grammars reproduce the marmoset sign of primate recursion"
+    authors:
+      - name: "MV2 of Munim, Inc."
+    year: 2026
+    url: "https://www.munimtech.com/research/primate-recursion-claim-regular-grammar-test"

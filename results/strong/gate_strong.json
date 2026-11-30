@@ -1,0 +1,14 @@
+{
+ "gate": [
+  "fetch_data.py @ 4cc00a5 -> fetch_data.py sha256 05db14788700181351263e56f996cb5ba4a71dd7380b1de00ddfd98d18dd238a (2203 bytes)",
+  "grammars.py @ 4cc00a5 -> grammars.py sha256 11068d4537d37e880b28994238a14995b9d3e6f012347805bacc41d405400021 (20041 bytes)",
+  "recursion_test.py @ 4cc00a5 -> recursion_test.py sha256 b2ea31527163f87cc1232808c875ee53495c3592968ffbe54a38d67188dd6f65 (18462 bytes)",
+  "results/real/real_results.json @ 4cc00a5 -> orig_real_results.json sha256 a330c35bb98e86f70c2566477483c2333403fe044c9bea4c25b4a15836d73292 (10148 bytes)",
+  "AMENDMENT-2-STRONG-REGULAR.md local 2f7daf0258616019d1d221b6f580aa5e01d8d8e60bb2aad24443af919399e8f1 remote 2f7daf0258616019d1d221b6f580aa5e01d8d8e60bb2aad24443af919399e8f1 same",
+  "strong_regular.py local 8f3bd8e22bd1e754e7324ff2adec76411da0f1489565301c16669468a855170e remote 8f3bd8e22bd1e754e7324ff2adec76411da0f1489565301c16669468a855170e same",
+  "test_strong_regular.py local 7b96545c9c1dbec867d9b755ff7c43f437a5a516dc229363303ae3ec988a8158 remote 7b96545c9c1dbec867d9b755ff7c43f437a5a516dc229363303ae3ec988a8158 same",
+  "gate_strong.py local d2c74e6616bdae0026fe8dc2701023a7506a768206257868488eb0a3d0be0d6d remote d2c74e6616bdae0026fe8dc2701023a7506a768206257868488eb0a3d0be0d6d same"
+ ],
+ "commit": "4cc00a5fbe25737d6fd048bbbe4fb49088ca8e30",
+ "utc": "2026-11-29T11:13:57Z"
+}

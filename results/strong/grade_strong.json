@@ -1,0 +1,130 @@
+{
+ "R1": "STRONG_HMM_MATCHES",
+ "R2": "INSUFFICIENT_WORLDS",
+ "repro_ok": true,
+ "grade_status": "REGISTERED",
+ "real": {
+  "best_ngram": "ng4",
+  "best_strong_hmm": "shmm16",
+  "best_pcfg": "pcfg12_0.01",
+  "best_regular": "shmm16",
+  "vs_strong_hmm": {
+   "F": 0.6,
+   "F_noise": 0.42175000000000007,
+   "mean_elld": -0.002967955021143222,
+   "p_t_folds": 0.5315965129702936,
+   "p_Q": 0.05019323150610446
+  },
+  "vs_regular": {
+   "F": 0.6,
+   "F_noise": 0.42175000000000007,
+   "mean_elld": -0.002967955021143222,
+   "p_t_folds": 0.5315965129702936,
+   "p_Q": 0.05019323150610446
+  },
+  "vs_ngram": {
+   "F": 0.55,
+   "F_noise": 0.40275,
+   "mean_elld": -0.0026720765584532296,
+   "p_t_folds": 0.5936029884922911,
+   "p_Q": 0.0020204831553414827
+  },
+  "strong_hmm_vs_ngram": {
+   "F": 0.4,
+   "F_noise": 0.5045000000000001,
+   "mean_elld": 0.0002958784626899934,
+   "p_t_folds": 0.9241891407158567,
+   "p_Q": 0.7481141943805997
+  }
+ },
+ "families": {
+  "H2": {
+   "n": 8,
+   "D_median": -0.011057839700017046,
+   "D_q95": -0.008507994763560355,
+   "share_D_ge_real": 0.0,
+   "F_median": 0.15,
+   "share_F_ge_real": 0.0,
+   "D_strong_hmm_median": -0.011057839700017046
+  },
+  "B": {
+   "n": 7,
+   "D_median": -0.005869630235994726,
+   "D_q95": -0.0034929490459356793,
+   "share_D_ge_real": 0.0,
+   "F_median": 0.3,
+   "share_F_ge_real": 0.0,
+   "D_strong_hmm_median": 0.003654851118962052
+  },
+  "P": {
+   "n": 7,
+   "D_median": 0.0038667383491362973,
+   "D_q95": 0.004569998561191072,
+   "share_D_ge_real": 1.0,
+   "F_median": 0.65,
+   "share_F_ge_real": 0.8571428571428571,
+   "D_strong_hmm_median": 0.0038667383491362973
+  }
+ },
+ "power": null,
+ "forecasts": [
+  {
+   "id": "S1",
+   "forecast": "best strong HMM has more than 8 states",
+   "prior": 0.8,
+   "outcome": true,
+   "brier": 0.03999999999999998
+  },
+  {
+   "id": "S2",
+   "forecast": "R1 = STRONG_HMM_MATCHES",
+   "prior": 0.65,
+   "outcome": true,
+   "brier": 0.12249999999999998
+  },
+  {
+   "id": "S3",
+   "forecast": "best strong HMM total held-out log-lik >= best n-gram's",
+   "prior": 0.45,
+   "outcome": true,
+   "brier": 0.30250000000000005
+  },
+  {
+   "id": "S4",
+   "forecast": "best regular model is an n-gram",
+   "prior": 0.55,
+   "outcome": false,
+   "brier": 0.30250000000000005
+  },
+  {
+   "id": "S5",
+   "forecast": "R2 = NO_EDGE_BEYOND_REGULAR",
+   "prior": 0.8,
+   "outcome": null,
+   "brier": null
+  },
+  {
+   "id": "S6",
+   "forecast": "power check passes (median D in P worlds > both regular q95)",
+   "prior": 0.7,
+   "outcome": null,
+   "brier": null
+  },
+  {
+   "id": "S7",
+   "forecast": "reproduction gate passes",
+   "prior": 0.85,
+   "outcome": true,
+   "brier": 0.022500000000000006
+  },
+  {
+   "id": "S8",
+   "forecast": "real F vs best regular <= 0.55",
+   "prior": 0.75,
+   "outcome": false,
+   "brier": 0.5625
+  }
+ ],
+ "mean_brier": 0.22541666666666668,
+ "n_graded": 6
+}
